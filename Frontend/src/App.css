@@ -1,0 +1,96 @@
+*{
+  margin: 0%;
+  padding: 0%;
+  box-sizing: border-box;
+}
+
+html, body, #root{
+  height: 100%;
+  width: 100%;
+  background-color: #2e2e2e;
+}
+
+main{
+  height: 100%;
+  width: 100%;
+  padding: 1rem;
+  display: flex;
+  gap: 0.5rem;
+}
+
+main .left, main .right{
+  height: 100%;
+  border-radius: 0.7rem;
+  flex-basis: 50%;
+}
+
+main .left{
+  background-color: #000000;
+  position: relative;
+}
+
+/* The container: takes full space */
+.left .code {
+  height: 100%;
+  width: 100%;
+  border-radius: 0.7rem;
+  background-color: #0c0c0c;
+  overflow: auto; /* enables scrolling if code is long */
+  padding: 0.2rem;  /* breathing room for code */
+}
+
+/* pre block: only handles spacing */
+.code pre {
+  margin: 0;
+  background: #000000;
+  border-radius: 0.7rem;
+  height: auto; /* don't force 100% */
+  width: auto;  /* let it size naturally */
+}
+
+.code pre[class*="language-"],
+.code pre[class*="language-"] > code[class*="language-"] {
+  background: transparent !important;
+}
+
+/* actual code: syntax highlighting */
+.code pre code {
+  font-family: "Fira Code", monospace;
+  font-size: 0.95rem;
+  color: #f8f8f2; /* Prism theme colors will apply */
+  background: #000000;
+}
+
+
+
+main .left .review{
+  position: absolute;
+  bottom: 1rem;
+  right: 1rem;
+  background-color: #9990e3;
+  color: #000000;
+  padding: 0.5rem 2rem;
+  border-radius: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+}
+
+main .left .review:active{
+  background-color: #5e54b3;
+  color: #fff;
+}
+
+main .right{
+  background-color: #404040;
+  padding: 1rem 2rem;
+  font-size: 1rem;
+  color: #fff;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+.right::-webkit-scrollbar{
+  display: none;
+}
